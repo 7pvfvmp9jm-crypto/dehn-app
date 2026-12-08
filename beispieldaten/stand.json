@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "fehler": null,
+ "daten_geaendert_utc": "2030-01-31T06:37:12+00:00",
+ "letzter_erfolg_utc": "2030-01-31T06:37:12+00:00",
+ "neuester_tag": "2030-01-31",
+ "letzte_aktivitaet": "2030-01-31 18:44:00",
+ "key_ablauf": "2030-12-31",
+ "key_tage_uebrig": 334,
+ "quelle": "Erfundene Beispieldaten"
+}

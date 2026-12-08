@@ -43,6 +43,7 @@ export const WARNZEICHEN = {
 
 const RUEST_SEK = 10; // Zeit zum Einnehmen der Position
 const WECHSEL_SEK = 5; // Pause zwischen Sätzen/Seiten
+const MIN_SEK = { vorSport: 15, normal: 30, ruhig: 30 }; // kürzeste Haltezeit, wenn die Zeit knapp wird
 
 /** Welche Bereiche belastet eine Aktivität? art aus ARTEN, bei kraft zusätzlich bereich aus KRAFT. */
 export function bereicheVon(akt) {
@@ -59,14 +60,14 @@ export function dauerSek(u, dosis) {
   return RUEST_SEK + wiederholungen * dosis.sek + (wiederholungen - 1) * WECHSEL_SEK;
 }
 
-/** Ist die Erholung heute niedrig? Gibt den Grund als Text zurück oder null. */
+/** Ist die Erholung heute niedrig? Gibt den Grund (passend nach „wegen“) zurück oder null. */
 export function niedrigeErholung(e) {
   if (!e) return null;
-  if (typeof e.schlaf_h === "number" && e.schlaf_h < 6.5) return "kurzer Schlaf";
-  if (typeof e.body_battery_max === "number" && e.body_battery_max < 50) return "niedrige Body Battery";
-  if (typeof e.hrv === "number" && typeof e.hrv_7d === "number" && e.hrv < 0.9 * e.hrv_7d) return "HRV unter deinem Schnitt";
+  if (typeof e.schlaf_h === "number" && e.schlaf_h < 6.5) return "kurzem Schlaf";
+  if (typeof e.body_battery_max === "number" && e.body_battery_max < 50) return "niedriger Body Battery";
+  if (typeof e.hrv === "number" && typeof e.hrv_7d === "number" && e.hrv < 0.9 * e.hrv_7d) return "niedriger HRV";
   if (typeof e.ruhepuls === "number" && typeof e.ruhepuls_schnitt === "number" && e.ruhepuls >= e.ruhepuls_schnitt + 5)
-    return "erhöhter Ruhepuls";
+    return "erhöhtem Ruhepuls";
   return null;
 }
 
@@ -172,6 +173,13 @@ export function erstelleRoutine(e) {
       const kand = erlaubt
         .filter((u) => u.typ === typ && !gewaehlt.some((g) => g.id === u.id))
         .map((u) => ({ u, d: dosisFuer(u) }))
+        .map((x) => {
+          // Passt die volle Dosis nicht mehr, Haltezeit kürzen (aber nicht unter das Minimum)
+          const wdh = x.d.saetze * x.u.seiten;
+          const maxSek = Math.floor((rest - RUEST_SEK - (wdh - 1) * WECHSEL_SEK) / wdh);
+          if (dauerSek(x.u, x.d) > rest && maxSek >= MIN_SEK[modus]) x.d = { ...x.d, sek: Math.min(x.d.sek, maxSek - (maxSek % 5)) };
+          return x;
+        })
         .map((x) => ({ ...x, sek: dauerSek(x.u, x.d), w: wert(x.u) }))
         .filter((x) => x.sek <= rest && x.w > 0.5)
         .sort((a, b) => b.w - a.w || a.u.id.localeCompare(b.u.id));

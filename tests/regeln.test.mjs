@@ -61,14 +61,14 @@ test("Ruhiger Tag und schlechte Erholung: länger statisch", () => {
   assert.equal(ruhetag.uebungen[0].sek, MODI.ruhig.statisch.sek);
   const muede = erstelleRoutine({ ...basis, gestern: [{ art: "laufen" }], erholung: { schlaf_h: 5.5 } });
   assert.equal(muede.modus, "ruhig");
-  assert.match(muede.warum, /kurzer Schlaf/);
+  assert.match(muede.warum, /wegen kurzem Schlaf/);
 });
 
 test("Erholung: Schwellen", () => {
   assert.equal(niedrigeErholung({ schlaf_h: 7 }), null);
-  assert.equal(niedrigeErholung({ body_battery_max: 40 }), "niedrige Body Battery");
-  assert.equal(niedrigeErholung({ hrv: 60, hrv_7d: 70 }), "HRV unter deinem Schnitt");
-  assert.equal(niedrigeErholung({ ruhepuls: 60, ruhepuls_schnitt: 54 }), "erhöhter Ruhepuls");
+  assert.equal(niedrigeErholung({ body_battery_max: 40 }), "niedriger Body Battery");
+  assert.equal(niedrigeErholung({ hrv: 60, hrv_7d: 70 }), "niedriger HRV");
+  assert.equal(niedrigeErholung({ ruhepuls: 60, ruhepuls_schnitt: 54 }), "erhöhtem Ruhepuls");
   assert.equal(niedrigeErholung(null), null);
 });
 
