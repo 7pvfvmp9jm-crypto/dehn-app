@@ -3,18 +3,19 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { erstelleRoutine, bewerteSchmerzen, niedrigeErholung, bereicheVon, brauchtKraftBereich, wochenStatistik, MODI } from "../js/regeln.js";
 import { UEBUNGEN, UEBUNG, BEREICHE } from "../js/uebungen.js";
+import { ANIMATIONEN } from "../js/animationen.js";
 
 const basis = { datum: "2030-03-12", minuten: 5, erholung: { schlaf_h: 8, body_battery_max: 90, hrv: 70, hrv_7d: 70 } };
 const ids = (r) => r.uebungen.map((u) => u.id);
 const bereiche = (r) => new Set(r.uebungen.flatMap((u) => UEBUNG[u.id].bereiche));
 
-test("Katalog: rund 30 Übungen, alle Felder da, Bereiche gültig, Bilder nur von RepDB", () => {
+test("Katalog: rund 30 Übungen, alle Felder da, Bereiche gültig, jede Übung hat eine Animation", () => {
   assert.ok(UEBUNGEN.length >= 28 && UEBUNGEN.length <= 35);
   for (const u of UEBUNGEN) {
     for (const f of ["id", "name", "typ", "bereiche", "seiten", "knie", "anleitung", "bringt", "spueren", "fehler", "leichter"]) assert.ok(u[f] !== undefined, `${u.id}.${f}`);
     u.bereiche.forEach((b) => assert.ok(b in BEREICHE, `${u.id}: ${b}`));
     assert.ok(["statisch", "dynamisch"].includes(u.typ));
-    (u.bild || []).forEach((src) => assert.match(src, /^https:\/\/huggingface\.co\/datasets\/RepDB\//));
+    assert.ok(ANIMATIONEN[u.id]?.posen.length >= 2, `${u.id}: Animation fehlt`);
   }
   assert.equal(new Set(UEBUNGEN.map((u) => u.id)).size, UEBUNGEN.length);
 });

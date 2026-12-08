@@ -1,6 +1,5 @@
 // Übungskatalog. Alle Übungen ohne Hilfsmittel: nur Boden, Wand oder Stuhl.
-// Texte selbst geschrieben. Bilder: RepDB Free Tier (repdb.co), nur wo sie geprüft zur Übung passen,
-// sonst bild: null (die App zeigt dann einen Platzhalter).
+// Texte selbst geschrieben. Bilder: selbst gezeichnete Animationen in animationen.js (gleiche id).
 //
 // Felder:
 //   typ: "statisch" (halten) oder "dynamisch" (kontrolliert bewegen)
@@ -38,14 +37,11 @@ export const SCHMERZ_ORTE = {
   nacken: { name: "Nacken", bereiche: ["nacken"] },
 };
 
-const REPDB = "https://huggingface.co/datasets/RepDB/exercise-dataset/resolve/main/images/flat/";
-const bild = (...namen) => namen.map((n) => REPDB + n + ".webp");
-
 export const UEBUNGEN = [
   // ------------------------------------------------------------------ Beine, statisch
   {
     id: "wade-wand", name: "Wadendehnung an der Wand", typ: "statisch", bereiche: ["waden"], seiten: 2,
-    knie: "frei", ruhig: true, bild: bild("standing-calf-stretch-main"),
+    knie: "frei", ruhig: true,
     anleitung: ["Stell dich eine Armlänge vor eine Wand und stütz dich mit den Händen ab.",
       "Mach mit einem Bein einen großen Schritt nach hinten. Die Ferse bleibt am Boden, die Fußspitze zeigt nach vorn.",
       "Schieb die Hüfte langsam nach vorn, bis du in der hinteren Wade ein Ziehen spürst."],
@@ -56,7 +52,7 @@ export const UEBUNGEN = [
   },
   {
     id: "hamstring-wand", name: "Oberschenkel hinten an der Wand", typ: "statisch", bereiche: ["hamstrings"], seiten: 2,
-    knie: "frei", ruhig: true, bild: bild("wall-hamstring-stretch-main"),
+    knie: "frei", ruhig: true,
     anleitung: ["Leg dich in einen Türrahmen oder neben eine Wandecke auf den Rücken.",
       "Ein Bein liegt gestreckt am Boden, das andere legst du gestreckt an die Wand.",
       "Rutsch mit dem Po so nah an die Wand, bis es hinten am Oberschenkel zieht."],
@@ -67,7 +63,7 @@ export const UEBUNGEN = [
   },
   {
     id: "vorbeuge-stehend", name: "Vorbeuge im Stand", typ: "statisch", bereiche: ["hamstrings", "ruecken"], seiten: 1,
-    knie: "leicht", ruhig: true, bild: bild("standing-forward-fold-main"),
+    knie: "leicht", ruhig: true,
     anleitung: ["Stell dich hüftbreit hin, die Knie sind leicht gebeugt.",
       "Kipp den Oberkörper aus der Hüfte nach vorn und lass Arme und Kopf locker hängen.",
       "Atme ruhig. Mit jedem Ausatmen darfst du etwas tiefer sinken."],
@@ -78,7 +74,7 @@ export const UEBUNGEN = [
   },
   {
     id: "pyramide", name: "Pyramide", typ: "statisch", bereiche: ["hamstrings", "waden"], seiten: 2,
-    knie: "frei", ruhig: false, bild: bild("pyramid-pose-main"),
+    knie: "frei", ruhig: false,
     anleitung: ["Stell ein Bein etwa einen Meter vor das andere, beide Fußspitzen zeigen nach vorn.",
       "Strecke beide Beine, ohne die Knie durchzudrücken.",
       "Beug dich mit geradem Rücken über das vordere Bein, Hände an den Oberschenkeln oder auf einem Stuhl."],
@@ -89,7 +85,7 @@ export const UEBUNGEN = [
   },
   {
     id: "quad-stehend", name: "Oberschenkel vorne im Stand", typ: "statisch", bereiche: ["quadrizeps", "hueftbeuger"], seiten: 2,
-    knie: "beugung", ruhig: false, bild: bild("standing-quad-stretch-main"),
+    knie: "beugung", ruhig: false,
     anleitung: ["Stell dich neben eine Wand und halt dich mit einer Hand fest.",
       "Greif mit der anderen Hand den Fuß und zieh die Ferse Richtung Po.",
       "Knie zeigen nach unten und bleiben nebeneinander. Spann den Po leicht an."],
@@ -100,7 +96,7 @@ export const UEBUNGEN = [
   },
   {
     id: "quad-seitlich", name: "Oberschenkel vorne in Seitlage", typ: "statisch", bereiche: ["quadrizeps"], seiten: 2,
-    knie: "beugung", ruhig: true, bild: bild("lying-quad-stretch-main"),
+    knie: "beugung", ruhig: true,
     anleitung: ["Leg dich auf die Seite, den Kopf auf den unteren Arm.",
       "Beug das obere Bein und greif den Fuß.",
       "Zieh die Ferse sanft Richtung Po und schieb die Hüfte leicht nach vorn."],
@@ -111,7 +107,7 @@ export const UEBUNGEN = [
   },
   {
     id: "hueftbeuger-stehend", name: "Hüftbeuger im Stand", typ: "statisch", bereiche: ["hueftbeuger", "quadrizeps"], seiten: 2,
-    knie: "leicht", ruhig: false, bild: null,
+    knie: "leicht", ruhig: false,
     anleitung: ["Mach einen großen Schritt nach vorn, als wolltest du einen Ausfallschritt machen. Halt dich an Wand oder Stuhl fest.",
       "Das hintere Bein bleibt fast gestreckt, die Ferse ist angehoben.",
       "Kipp das Becken nach hinten (Po anspannen, Steißbein nach unten) und schieb die Hüfte etwas nach vorn."],
@@ -122,7 +118,7 @@ export const UEBUNGEN = [
   },
   {
     id: "hueftbeuger-kniend", name: "Hüftbeuger im Kniestand", typ: "statisch", bereiche: ["hueftbeuger", "quadrizeps"], seiten: 2,
-    knie: "knien", ruhig: true, bild: bild("kneeling-hip-flexor-stretch-main"),
+    knie: "knien", ruhig: true,
     anleitung: ["Knie dich auf ein Knie, das andere Bein steht vorn, Knie über dem Fuß.",
       "Spann den Po des hinteren Beins an und kipp das Becken nach hinten.",
       "Schieb die Hüfte langsam nach vorn, der Oberkörper bleibt aufrecht."],
@@ -133,7 +129,7 @@ export const UEBUNGEN = [
   },
   {
     id: "knie-zur-brust", name: "Knie zur Brust", typ: "statisch", bereiche: ["gesaess", "ruecken"], seiten: 2,
-    knie: "frei", ruhig: true, bild: bild("knee-to-chest-stretch-main"),
+    knie: "frei", ruhig: true,
     anleitung: ["Leg dich auf den Rücken, beide Beine lang.",
       "Zieh ein Knie mit den Händen hinter dem Oberschenkel Richtung Brust.",
       "Das andere Bein bleibt locker am Boden liegen."],
@@ -144,7 +140,7 @@ export const UEBUNGEN = [
   },
   {
     id: "vierer-stuhl", name: "Gesäßdehnung auf dem Stuhl", typ: "statisch", bereiche: ["gesaess"], seiten: 2,
-    knie: "frei", ruhig: true, bild: null,
+    knie: "frei", ruhig: true,
     anleitung: ["Setz dich aufrecht auf die vordere Hälfte eines Stuhls, beide Füße am Boden.",
       "Leg einen Knöchel knapp oberhalb des anderen Knies ab, das Knie zeigt zur Seite.",
       "Kipp den Oberkörper mit geradem Rücken langsam nach vorn."],
@@ -155,7 +151,7 @@ export const UEBUNGEN = [
   },
   {
     id: "drehung-liegend", name: "Drehung in Rückenlage", typ: "statisch", bereiche: ["ruecken", "gesaess"], seiten: 2,
-    knie: "frei", ruhig: true, bild: bild("supine-spinal-twist-main"),
+    knie: "frei", ruhig: true,
     anleitung: ["Leg dich auf den Rücken, Arme zur Seite ausgestreckt.",
       "Zieh ein Knie hoch und lass es langsam über das andere Bein zur Gegenseite sinken.",
       "Beide Schultern bleiben am Boden, der Blick geht zur anderen Seite."],
@@ -166,7 +162,7 @@ export const UEBUNGEN = [
   },
   {
     id: "schmetterling", name: "Schmetterling", typ: "statisch", bereiche: ["adduktoren"], seiten: 1,
-    knie: "leicht", ruhig: true, bild: bild("butterfly-stretch-main"),
+    knie: "leicht", ruhig: true,
     anleitung: ["Setz dich auf den Boden und leg die Fußsohlen aneinander.",
       "Lass die Knie locker nach außen sinken.",
       "Richte dich auf und kipp den Oberkörper leicht nach vorn."],
@@ -177,7 +173,7 @@ export const UEBUNGEN = [
   },
   {
     id: "seit-ausfallschritt", name: "Seitlicher Ausfallschritt", typ: "statisch", bereiche: ["adduktoren"], seiten: 2,
-    knie: "leicht", ruhig: false, bild: bild("standing-adductor-stretch-main"),
+    knie: "leicht", ruhig: false,
     anleitung: ["Stell dich breit hin, Fußspitzen zeigen nach vorn.",
       "Verlager das Gewicht auf ein Bein und beug dieses Knie leicht.",
       "Das andere Bein bleibt gestreckt."],
@@ -188,7 +184,7 @@ export const UEBUNGEN = [
   },
   {
     id: "graetsche-sitzend", name: "Grätsche im Sitzen", typ: "statisch", bereiche: ["adduktoren", "hamstrings"], seiten: 1,
-    knie: "frei", ruhig: true, bild: bild("seated-straddle-stretch-main"),
+    knie: "frei", ruhig: true,
     anleitung: ["Setz dich auf den Boden und spreiz die gestreckten Beine so weit, wie es angenehm ist.",
       "Kniescheiben und Zehen zeigen nach oben.",
       "Kipp den Oberkörper mit geradem Rücken nach vorn."],
@@ -199,7 +195,7 @@ export const UEBUNGEN = [
   },
   {
     id: "eidechse", name: "Eidechse", typ: "statisch", bereiche: ["hueftbeuger", "adduktoren"], seiten: 2,
-    knie: "knien", ruhig: true, bild: bild("lizard-stretch-main"),
+    knie: "knien", ruhig: true,
     anleitung: ["Geh in einen tiefen Ausfallschritt, das hintere Knie liegt am Boden.",
       "Setz beide Hände innen neben den vorderen Fuß.",
       "Lass die Hüfte langsam nach unten sinken."],
@@ -210,7 +206,7 @@ export const UEBUNGEN = [
   },
   {
     id: "neunzig-neunzig", name: "90/90-Sitz", typ: "statisch", bereiche: ["gesaess", "hueftbeuger"], seiten: 2,
-    knie: "beugung", ruhig: true, bild: bild("90-90-hold-main"),
+    knie: "beugung", ruhig: true,
     anleitung: ["Setz dich auf den Boden. Das vordere Bein liegt quer vor dir, Knie etwa im rechten Winkel.",
       "Das hintere Bein liegt seitlich neben dir, ebenfalls im rechten Winkel.",
       "Richte dich auf und kipp den Oberkörper leicht über das vordere Bein."],
@@ -221,7 +217,7 @@ export const UEBUNGEN = [
   },
   {
     id: "beine-wand", name: "Beine an der Wand", typ: "statisch", bereiche: ["hamstrings"], seiten: 1,
-    knie: "frei", ruhig: true, bild: bild("legs-up-the-wall-main"),
+    knie: "frei", ruhig: true,
     anleitung: ["Setz dich seitlich ganz nah an eine Wand.",
       "Dreh dich auf den Rücken und leg beide gestreckten Beine an die Wand.",
       "Arme locker neben dem Körper, ruhig atmen."],
@@ -232,7 +228,7 @@ export const UEBUNGEN = [
   },
   {
     id: "hund", name: "Herabschauender Hund", typ: "statisch", bereiche: ["waden", "hamstrings", "schultern"], seiten: 1,
-    knie: "frei", ruhig: false, bild: bild("downward-dog-main"),
+    knie: "frei", ruhig: false,
     anleitung: ["Geh in den Vierfüßlerstand und stell die Zehen auf.",
       "Schieb den Po nach oben und hinten, bis dein Körper ein umgedrehtes V bildet.",
       "Drück die Hände in den Boden, Fersen sinken Richtung Boden."],
@@ -243,7 +239,7 @@ export const UEBUNGEN = [
   },
   {
     id: "sphinx", name: "Sphinx", typ: "statisch", bereiche: ["ruecken", "hueftbeuger"], seiten: 1,
-    knie: "frei", ruhig: true, bild: bild("sphinx-pose-main"),
+    knie: "frei", ruhig: true,
     anleitung: ["Leg dich auf den Bauch.",
       "Stütz dich auf die Unterarme, Ellbogen unter den Schultern.",
       "Schieb die Brust sanft nach vorn oben, Schultern weg von den Ohren."],
@@ -255,7 +251,7 @@ export const UEBUNGEN = [
   // ------------------------------------------------------------------ Oberkörper, statisch
   {
     id: "nadeloehr", name: "Nadelöhr", typ: "statisch", bereiche: ["schultern", "ruecken"], seiten: 2,
-    knie: "knien", ruhig: true, bild: bild("thread-the-needle-main"),
+    knie: "knien", ruhig: true,
     anleitung: ["Geh in den Vierfüßlerstand.",
       "Schieb einen Arm unter dem Körper zur anderen Seite durch.",
       "Leg Schulter und Kopf auf dem Boden ab."],
@@ -266,7 +262,7 @@ export const UEBUNGEN = [
   },
   {
     id: "brust-wand", name: "Brustdehnung an der Wand", typ: "statisch", bereiche: ["brust", "schultern"], seiten: 2,
-    knie: "frei", ruhig: false, bild: null,
+    knie: "frei", ruhig: false,
     anleitung: ["Stell dich seitlich neben eine Wand oder in einen Türrahmen.",
       "Leg den Unterarm auf Schulterhöhe an die Wand, Ellbogen im rechten Winkel.",
       "Dreh den Oberkörper langsam von der Wand weg."],
@@ -277,7 +273,7 @@ export const UEBUNGEN = [
   },
   {
     id: "schulter-quer", name: "Schulter über den Körper", typ: "statisch", bereiche: ["schultern"], seiten: 2,
-    knie: "frei", ruhig: false, bild: bild("cross-body-shoulder-stretch-main"),
+    knie: "frei", ruhig: false,
     anleitung: ["Streck einen Arm vor dem Körper zur anderen Seite.",
       "Zieh ihn mit der anderen Hand oberhalb des Ellbogens sanft zu dir.",
       "Schulter bleibt unten."],
@@ -288,7 +284,7 @@ export const UEBUNGEN = [
   },
   {
     id: "trizeps", name: "Trizeps über Kopf", typ: "statisch", bereiche: ["arme", "schultern"], seiten: 2,
-    knie: "frei", ruhig: false, bild: bild("overhead-triceps-stretch-main"),
+    knie: "frei", ruhig: false,
     anleitung: ["Heb einen Arm, beug den Ellbogen und leg die Hand zwischen die Schulterblätter.",
       "Zieh mit der anderen Hand den Ellbogen sanft Richtung Kopf.",
       "Kopf bleibt aufrecht."],
@@ -299,7 +295,7 @@ export const UEBUNGEN = [
   },
   {
     id: "unterarm", name: "Unterarm im Stand", typ: "statisch", bereiche: ["arme"], seiten: 2,
-    knie: "frei", ruhig: false, bild: null,
+    knie: "frei", ruhig: false,
     anleitung: ["Streck einen Arm nach vorn, die Handfläche zeigt nach oben.",
       "Zieh die Finger mit der anderen Hand sanft nach unten zum Körper.",
       "Danach Handfläche nach unten drehen und den Handrücken sanft zu dir ziehen."],
@@ -310,7 +306,7 @@ export const UEBUNGEN = [
   },
   {
     id: "nacken", name: "Nacken seitlich", typ: "statisch", bereiche: ["nacken"], seiten: 2,
-    knie: "frei", ruhig: true, bild: bild("neck-side-stretch-main"),
+    knie: "frei", ruhig: true,
     anleitung: ["Setz oder stell dich aufrecht hin, Schultern locker.",
       "Neig den Kopf langsam zur Seite, Ohr Richtung Schulter.",
       "Die andere Schulter sinkt nach unten. Die Hand auf dem Kopf liegt nur, sie zieht nicht."],
@@ -322,7 +318,7 @@ export const UEBUNGEN = [
   // ------------------------------------------------------------------ dynamisch (vor dem Sport)
   {
     id: "beinschwingen-vor", name: "Beinschwingen vor und zurück", typ: "dynamisch", bereiche: ["hamstrings", "hueftbeuger"], seiten: 2,
-    knie: "frei", ruhig: false, bild: bild("leg-swing-front-to-back-start", "leg-swing-front-to-back-peak"),
+    knie: "frei", ruhig: false,
     anleitung: ["Stell dich seitlich an eine Wand und halt dich fest.",
       "Schwing das äußere Bein locker vor und zurück.",
       "Fang klein an und mach die Bewegung langsam größer."],
@@ -333,7 +329,7 @@ export const UEBUNGEN = [
   },
   {
     id: "beinschwingen-seit", name: "Beinschwingen seitlich", typ: "dynamisch", bereiche: ["adduktoren", "gesaess"], seiten: 2,
-    knie: "frei", ruhig: false, bild: bild("lateral-leg-swing-start", "lateral-leg-swing-peak"),
+    knie: "frei", ruhig: false,
     anleitung: ["Stell dich mit dem Gesicht zur Wand und stütz dich ab.",
       "Schwing ein Bein locker vor dem Körper nach links und rechts.",
       "Hüfte bleibt nach vorn ausgerichtet."],
@@ -344,7 +340,7 @@ export const UEBUNGEN = [
   },
   {
     id: "worlds-greatest", name: "Ausfallschritt mit Drehung", typ: "dynamisch", bereiche: ["hueftbeuger", "hamstrings", "ruecken"], seiten: 2,
-    knie: "leicht", ruhig: false, bild: bild("worlds-greatest-stretch-start", "worlds-greatest-stretch-peak"),
+    knie: "leicht", ruhig: false,
     anleitung: ["Mach einen großen Ausfallschritt nach vorn, das hintere Knie bleibt in der Luft.",
       "Setz die Hand der Gegenseite neben den vorderen Fuß.",
       "Dreh den anderen Arm zur Decke und schau ihm nach. Zurück und wiederholen."],
@@ -355,7 +351,7 @@ export const UEBUNGEN = [
   },
   {
     id: "katze-kuh", name: "Katze und Kuh", typ: "dynamisch", bereiche: ["ruecken"], seiten: 1,
-    knie: "knien", ruhig: true, bild: bild("cat-cow-main"),
+    knie: "knien", ruhig: true,
     anleitung: ["Geh in den Vierfüßlerstand, Hände unter den Schultern.",
       "Mach beim Ausatmen den Rücken rund wie eine Katze.",
       "Lass beim Einatmen den Bauch sinken und schau leicht nach vorn. Langsam abwechseln."],
@@ -366,7 +362,7 @@ export const UEBUNGEN = [
   },
   {
     id: "hund-wippen", name: "Fersenwippen im Hund", typ: "dynamisch", bereiche: ["waden", "hamstrings"], seiten: 1,
-    knie: "frei", ruhig: false, bild: bild("downward-dog-pedal-start", "downward-dog-pedal-peak"),
+    knie: "frei", ruhig: false,
     anleitung: ["Geh in den herabschauenden Hund.",
       "Beug abwechselnd ein Knie und drück die andere Ferse Richtung Boden.",
       "Ruhig im Wechsel weiter."],
@@ -377,7 +373,7 @@ export const UEBUNGEN = [
   },
   {
     id: "hueftbeuger-wippen", name: "Hüftbeuger-Wippen im Kniestand", typ: "dynamisch", bereiche: ["hueftbeuger"], seiten: 2,
-    knie: "knien", ruhig: false, bild: bild("half-kneeling-hip-flexor-rock-start", "half-kneeling-hip-flexor-rock-peak"),
+    knie: "knien", ruhig: false,
     anleitung: ["Knie dich auf ein Knie, das andere Bein steht vorn.",
       "Spann den Po an und schieb die Hüfte langsam nach vorn.",
       "Kurz halten, zurück, wiederholen."],
@@ -388,7 +384,7 @@ export const UEBUNGEN = [
   },
   {
     id: "armkreisen", name: "Armkreisen", typ: "dynamisch", bereiche: ["schultern", "brust"], seiten: 1,
-    knie: "frei", ruhig: false, bild: null,
+    knie: "frei", ruhig: false,
     anleitung: ["Stell dich aufrecht hin, Arme seitlich ausgestreckt.",
       "Kreis die Arme erst klein, dann immer größer nach vorn.",
       "Nach der Hälfte der Zeit die Richtung wechseln."],
@@ -399,7 +395,7 @@ export const UEBUNGEN = [
   },
   {
     id: "rumpfdrehung", name: "Rumpfdrehung im Stand", typ: "dynamisch", bereiche: ["ruecken"], seiten: 1,
-    knie: "frei", ruhig: false, bild: null,
+    knie: "frei", ruhig: false,
     anleitung: ["Stell dich hüftbreit hin, Knie locker.",
       "Dreh den Oberkörper locker nach links und rechts, die Arme schwingen mit.",
       "Die Hüfte bleibt nach vorn ausgerichtet."],

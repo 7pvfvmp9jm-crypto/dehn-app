@@ -14,7 +14,7 @@ nach den zuletzt gedehnten Bereichen und nach selbst gewählten Schwachstellen. 
 ## Quellen
 - Dosierung: Warneke K. et al. (2025). Practical recommendations on stretching exercise: A Delphi consensus statement
   of international research experts. *J Sport Health Sci* 14:101067.
-- Übungsbilder: [Exercise data by RepDB (repdb.co)](https://repdb.co), Free Tier, Nutzung in Apps mit Namensnennung.
+- Übungsanimationen: selbst gezeichnet (SVG), keine fremden Bilder.
 
 ## Entwicklung
 ```

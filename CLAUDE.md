@@ -9,7 +9,8 @@ im `localStorage` des Geräts. Beispieldaten in `beispieldaten/` sind erfunden.
 
 ## Aufbau
 - Reines HTML/CSS/JavaScript (ES-Module), kein Build-Schritt. `index.html` lädt `js/app.js`.
-- `js/uebungen.js`: Übungskatalog (selbst geschriebene Texte, Bilder nur RepDB Free Tier, sonst Platzhalter)
+- `js/uebungen.js`: Übungskatalog (selbst geschriebene Texte)
+- `js/figur.js` + `js/animationen.js`: selbst gezeichnete Strichfigur-Animationen (SVG), eine pro Übung (Test prüft das)
 - `js/regeln.js`: Regelwerk für die Routine, ohne KI und ohne Zufall. Jede Änderung braucht Tests.
 - `js/daten.js`: Datenquelle (Beispieldaten oder privates GitHub-Repo über die GitHub-API). Ordner einstellbar.
 - `js/speicher.js`: Einstellungen, Verlauf, Sicherung (ohne Token)
@@ -26,5 +27,5 @@ im `localStorage` des Geräts. Beispieldaten in `beispieldaten/` sind erfunden.
 - Nur bis leichtes bis mittleres Ziehen. Warnzeichen (starke, neue, anhaltende Schmerzen, Schwellung, Taubheit, Fieber)
   führen zu einem Arzt-Hinweis statt Übungen. Keine Diagnosen.
 - iPhone: keine Vibration, Ton erst nach Antippen, Bildschirm per Wake Lock wach halten, keine Timer im Sperrbildschirm.
-- Bilder: nur geprüft passende Bilder mit freier Lizenz. Lieber Platzhalter als falsches Bild.
-  RepDB verlangt die sichtbare Nennung „Exercise data by RepDB (repdb.co)“ (steht in Einstellungen › Über die App und im README).
+- Bilder: nur die eigenen Animationen. Neue Übung = neue Animation, im Raster in iPhone-Größe prüfen.
+- Design im iOS-Stil: große Titel, gruppierte Listen (.gruppe/.zelle), schwebende Tab-Leiste (Heute, Übungen, Woche, Info, Einstellungen).

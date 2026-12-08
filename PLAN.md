@@ -17,5 +17,8 @@ jeweils mit kurzem „Was heißt das?“ aus festen Regeln. Datenstand immer sic
 ## Entscheidungen
 - Kein Build-Schritt, damit die App ohne Werkzeuge änderbar bleibt.
 - Datenquelle austauschbar: Ordner im Repo ist eine Einstellung (Test: `daten/cloud`, später `daten`).
-- Bilder werden zur Laufzeit von RepDB geladen und vom Service Worker zwischengespeichert.
+- Statt Bildern: selbst gezeichnete Animationen (js/figur.js, js/animationen.js), offline im Cache.
 - Sicherung enthält kein Token.
+
+## Änderungen 08.12. (Wünsche nach erstem Test)
+- Animationen statt Bilder, iOS-Design, aufgeräumte Startseite, Reiter „Info“ (Garmin-Export-Stand, Werte, letzte Aktivitäten), Verbinden-Assistent mit vorausgefülltem GitHub-Token-Link.
